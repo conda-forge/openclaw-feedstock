@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: openclaw
-  version: 2026.11.12
+  version: "2026.12.8"
 
 package:
   name: ${{ name }}
@@ -10,7 +10,7 @@ package:
 
 source:
   - url: https://github.com/openclaw/openclaw/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: d2133681890e392e82ef2b9cb098279fa35e8e0bc8da17e1cb66899e6fa964f3
+    sha256: a0db9f869be646ca6df38b455f9dd82f73ccf6f8a99c9e65bc4538eb850be195
   - url: https://github.com/evanw/esbuild/archive/refs/tags/v0.28.2.tar.gz
     sha256: 300162f899361d9f0263065f8728ef9086dcfc1a3d36bcbc4e0abe5de9c58bf8
     target_directory: esbuild-src
@@ -78,10 +78,10 @@ requirements:
     - pnpm-licenses
     - if: linux
       then:
-      - libxcb
-      - libxkbcommon
-      - xorg-libx11
-      - xorg-libxi
+        - libxcb
+        - libxkbcommon
+        - xorg-libx11
+        - xorg-libxi
   run:
     - nodejs >=24.16,!=25.*
 
@@ -101,7 +101,8 @@ tests:
       - node -e "require('@ubjs/node'); console.log('ubjs native ok')"
       - node -e "const q=String.fromCharCode(34); const {Resvg}=require('@resvg/resvg-js'); const r=new Resvg('<svg xmlns='+q+'http://www.w3.org/2000/svg'+q+' width='+q+'2'+q+' height='+q+'2'+q+'></svg>'); if (!r.render().asPng().length) process.exit(1); console.log('resvg native ok')"
       - node -e "const e=require('esbuild'); if (!e.transformSync('const answer = 42').code) process.exit(1); console.log('esbuild ok')"
-      - node -e "const fs=require('fs'),path=require('path'); const d=path.resolve('node_modules/@trycua'); const p=fs.readdirSync(d).find(n=>n.startsWith('cua-driver-'+process.platform+'-'+process.arch)); if (!p) throw Error('cua-driver platform package missing'); require(path.join(d,p,'cua_driver_node_runtime.node')); console.log('cua runtime native ok')"
+      - node -e "const fs=require('fs'),path=require('path'); const d=path.resolve('node_modules/@trycua'); const p=fs.readdirSync(d).find(n=>n.startsWith('cua-driver-'+process.platform+'-'+process.arch)); if (!p) throw Error('cua-driver platform package missing'); 
+        require(path.join(d,p,'cua_driver_node_runtime.node')); console.log('cua runtime native ok')"
       - node -e "const p=require('path'); const os=process.platform; const name=os==='linux'?'linux-platform-x11.node':os+'-platform.node'; require(p.resolve('node_modules/@earendil-works/pi-tui/native',os,'prebuilds',os+'-'+process.arch,name)); console.log('pi-tui native ok')"
       - popd
 
