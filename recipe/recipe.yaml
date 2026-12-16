@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: openclaw
-  version: "2026.12.12"
+  version: "2026.12.13"
 
 package:
   name: ${{ name }}
@@ -10,7 +10,7 @@ package:
 
 source:
   - url: https://github.com/openclaw/openclaw/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 8021f609ebe11c37fe8a89c83d4830df369ea42d16f88641bff91cdbe607212a
+    sha256: 0740eb9ec36afb9f1afec96e375cf813dda21e0c0bb3651f1ef37ac4a8c1a480
   - url: https://github.com/evanw/esbuild/archive/refs/tags/v0.28.2.tar.gz
     sha256: 300162f899361d9f0263065f8728ef9086dcfc1a3d36bcbc4e0abe5de9c58bf8
     target_directory: esbuild-src
